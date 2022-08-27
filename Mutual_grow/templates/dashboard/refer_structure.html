@@ -1,0 +1,71 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Referral Structure <div class="weight-600 font-30 text-blue">Main Refferrals</div>
+						</h4>
+						
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+
+	
+			<div class="card-box mb-30">
+				<h2 class="h4 pd-20">User List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>id</th>
+							<th>Username</th>
+							<th>No_refers</th>
+                            <th>Sub_refers</th>
+							<th>Success_refer</th>
+							<th>Action</th>
+							
+						</tr>
+					
+					<tbody>
+					{% for main in main %}
+					    <tr>
+							<td>{{ main.user_id}}</td>
+							<td>{{ main.username }}</td>
+							<td>{{ main.no_refers }}</td>
+							<td>{{ main.sub_refers }}</td>
+                            <td>{{ main.success_refer }}</td>
+							<td>
+								<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a><i class=""></i>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="/adm_user_view/{{ main.user_id}}"><i class="dw dw-eye"></i> View</a>
+
+									</div>
+								</div>
+							</td>
+						</tr>
+						{% endfor %}
+
+						
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+
+			</div>
+			
+		</div>
+	</div>
+ {% endblock %}

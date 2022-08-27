@@ -1,0 +1,58 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Payments <div class="weight-600 font-30 text-blue">Profit & Loss Chart </div>
+						</h4>
+						 <a href="/adm_profit3"> <button type="button" class="btn btn-info" >Year</button></a>&nbsp; &nbsp; &nbsp;
+						 <a href="/adm_profit"> <button type="button" class="btn btn-warning">Month</button></a> &nbsp; &nbsp; &nbsp;
+						 <a href="/adm_per_day_profit"> <button type="button" class="btn btn-primary">Day</button></a>&nbsp; &nbsp; &nbsp;
+                        <a href="/adm_profit_chart"> <button type="button" class="btn btn-success">Profit Chart</button></a>
+						<div align="right"> <h3 class="weight-500 font-22 text-black"> Profit Chart</h3></div>
+
+					</div>
+				</div>
+			</div>
+
+
+
+<div id="piechart" align="center"></div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script type="text/javascript">
+// Load google charts
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+
+// Draw the chart and set the chart values
+function drawChart() {
+  var data = google.visualization.arrayToDataTable([
+  ['Task', 'Hours per Day'],
+  ['Total Mid Chain', {{mid}}],
+  ['Total Top Chain ', {{top}}],
+  ['Debit from Account', {{debit}}],
+  ['Profit Remaining', {{credit}}]
+
+
+]);
+
+  // Optional; add a title and set the width and height of the chart
+  var options = {'title':'My average Profit', 'width':750, 'height':600};
+
+  // Display the chart inside the <div> element with id="piechart"
+  var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+  chart.draw(data, options);
+}
+</script>
+
+ {% endblock %}

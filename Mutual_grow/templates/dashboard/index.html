@@ -1,0 +1,190 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Welcome back <div class="weight-600 font-30 text-blue">BOSS </div>
+						</h4>
+
+						<a href="/adm_support"> <button type="button" class="btn btn-info" >Support</button></a>&nbsp; &nbsp; &nbsp;
+						 <a href="/adm_withdraw"> <button type="button" class="btn btn-warning">Withdraw</button></a> &nbsp; &nbsp; &nbsp;
+						 <a href="/adm_promotion"> <button type="button" class="btn btn-primary">Promotions</button></a>&nbsp;&nbsp;&nbsp;&nbsp;
+						<a href="/adm_notifications"> <button type="button" class="btn btn-success">Notification</button></a>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart"></div>
+							</div>
+							<div class="widget-data">
+								<div class="h4 mb-0">{{users_count}}</div>
+								<div class="weight-600 font-14"><a href="/admin_users"> Users</a></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart2"></div>
+							</div>
+							<div class="widget-data">
+								<div class="h4 mb-0">{{refer}}</div>
+								<div class="weight-600 font-14"><a href="/adm_referrels"> Referrels</a></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart3"></div>
+							</div>
+							<div class="widget-data">
+								<div class="h4 mb-0">{{payment_count}}</div>
+								<div class="weight-600 font-14"><a href="/adm_payments">Payments</a></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-3 mb-30">
+					<div class="card-box height-100-p widget-style1">
+						<div class="d-flex flex-wrap align-items-center">
+							<div class="progress-data">
+								<div id="chart4"></div>
+							</div>
+							<div class="widget-data">
+								<div class="h4 mb-0">{{worth}}</div>
+								<div class="weight-600 font-14"><a href="/adm_per_day_profit"> Worth</a></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xl-8 mb-30">
+					<div class="card-box height-100-p pd-20">
+						<h2 class="h4 mb-20">Activity</h2>
+						<div id="chart5"></div>
+					</div>
+				</div>
+				<div class="col-xl-4 mb-30">
+					<div class="card-box height-100-p pd-20">
+						<h2 class="h4 mb-20">Lead Target</h2>
+						<div id="chart6"></div>
+					</div>
+				</div>
+			</div>
+			<div class="card-box mb-30">
+				<h2 class="h4 pd-20">Best Performing users</h2>
+				<table class="data-table table nowrap">
+					<thead>
+						<tr>
+							<th class="table-plus datatable-nosort">Users</th>
+							<th>Id</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>DOJ</th>
+							<th>Profit</th>
+							<th class="datatable-nosort">Action</th>
+						</tr>
+					</thead>
+					<tbody>
+					{% for user_data in user_data %}
+					{% set fname = 'img/' + user_data.image_file %}
+						<tr>
+							<td class="table-plus">
+								<img src="{{url_for('static',filename=fname)}}" width="70" height="70" alt="">
+							</td>
+							<td>
+								 {{user_data.id}}
+							</td>
+							<td>{{user_data.username}}</td>
+							<td>{{user_data.email}}</td>
+							<td>{{user_data.doj}}</td>
+							<td>{{user_data.balance}}</td>
+							<td>
+								<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="/adm_user_view/{{user_data.id}}"><i class="dw dw-eye"></i> View</a>
+
+									</div>
+								</div>
+							</td>
+						</tr>
+						<tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+	</div>
+<script>
+	var options6 = {
+	series: [24],
+	chart: {
+	  height: 350,
+	  type: 'radialBar',
+	  offsetY: 0
+	},
+	colors: ['#0B132B', '#222222'],
+	plotOptions: {
+	  radialBar: {
+		startAngle: -135,
+		endAngle: 135,
+		dataLabels: {
+		  name: {
+			fontSize: '16px',
+			color: undefined,
+			offsetY: 120
+		  },
+		  value: {
+			offsetY: 76,
+			fontSize: '22px',
+			color: undefined,
+			formatter: function (val) {
+			  return val + "%";
+			}
+		  }
+		}
+	  }
+	},
+	fill: {
+	  type: 'gradient',
+	  gradient: {
+		  shade: 'dark',
+		  shadeIntensity: 0.15,
+		  inverseColors: false,
+		  opacityFrom: 1,
+		  opacityTo: 1,
+		  stops: [0, 50, 65, 91]
+	  },
+	},
+	stroke: {
+	  dashArray: 4
+	},
+	labels: ['Achieve Goals'],
+};
+
+var chart6 = new ApexCharts(document.querySelector("#chart6"), options6);
+chart6.render();
+</script>
+ {% endblock %}

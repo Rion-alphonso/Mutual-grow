@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!-- Basic Page Info -->
+	<meta charset="utf-8">
+	<title>{{title}}</title>
+
+	<!-- Site favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static',filename='dashboard/vendors/images/apple-touch-icon.png')}}">
+	<link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static',filename='dashboard/vendors/images/favicon-32x32.png')}}">
+	<link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static',filename='dashboard/vendors/images/favicon-16x16.png')}}">
+
+	<!-- Mobile Specific Metas -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<!-- CSS -->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/vendors/styles/core.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/vendors/styles/icon-font.min.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/src/plugins/datatables/css/dataTables.bootstrap4.min.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/src/plugins/datatables/css/responsive.bootstrap4.min.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/vendors/styles/style.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/src/plugins/sweetalert2/sweetalert2.css')}}">
+
+	<!--Import Google Icon Font-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300&display=swap" rel="stylesheet">
+    <script src='https://kit.fontawesome.com/a076d05399.js'></script>
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/preloader.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/home.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+    <!-- Favicon -->
+    <link id='favicon' rel="shortcut icon" href="{{url_for('static',filename='assets/images/favicon.png')}}" type="image/x-png">
+    <!-- Font awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <script defer src="{{url_for('static',filename='./assets/js/dynamicTitle.js')}}"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M11CMZ12Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-M11CMZ12Q');
+    </script>
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-119386393-1');
+	</script>
+</head>
+<body>
+
+
+{% block body %} {% endblock %}
+
+
+		<!-- js -->
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/core.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/script.min.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/process.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/layout-settings.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/apexcharts/apexcharts.min.js')}}"></script>
+
+	<script src="{{url_for('static',filename='dashboard/src/plugins/datatables/js/jquery.dataTables.min.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/datatables/js/dataTables.bootstrap4.min.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/datatables/js/dataTables.responsive.min.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/datatables/js/responsive.bootstrap4.min.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/dashboard.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/sweetalert2/sweetalert2.all.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/sweetalert2/sweet-alert.init.js')}}"></script>
+
+<script src="{{url_for('static',filename='assets/js/profile.js')}}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js'></script>
+    <script src="{{url_for('static',filename='assets/js/particle.js')}}"></script>
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+	<script src="{{url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<html>
+  <head>
+    <title>{{title}}</title>
+    <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,400i,700,900&display=swap" rel="stylesheet">
+  </head>
+    <style>
+      body {
+        text-align: center;
+        padding: 40px 0;
+        background: #EBF0F5;
+        width:auto;
+        height:auto;
+      }
+        h1 {
+          color: #88B04B;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-weight: 900;
+          font-size: 60px;
+          margin-bottom: 10px;
+        }
+        p {
+          color: #404F5E;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-size:20px;
+          margin: 0;
+        }
+      i {
+        color: #9ABC66;
+        font-size: 100px;
+        line-height: 200px;
+        margin-left:-15px;
+      }
+      .card {
+        background: white;
+        padding: 200px;
+        border-radius: 4px;
+        box-shadow: 0 2px 3px #C8D0D8;
+        display: inline-block;
+        margin: 0 auto;
+        }
+      .primary {
+        background-color: gold;
+        height: 40px;
+        border: thin;
+        font-family: sans-serif;
+        font-weight: 10px;
+
+      }
+      .btn{
+        font-family: 'Inter',sans-serif;
+        letter-spacing: 0;
+        font-weight: 500;
+        padding: 0.438rem 1rem;
+      }
+      .btn-warning {
+        color: #212529;
+        background-color: #ffc107;
+        border-color: #ffc107;
+      }
+      .setup{
+        border-radius:200px;
+        height:200px; width:200px;
+        background: #F8FAF5;
+        margin:0 auto;
+      }
+      img{
+        height:250px;
+        width:250px;
+      }
+         @media (min-height:200px) and (max-height:900px){
+      body {
+        text-align: center;
+        padding: 40px 0;
+        background: #EBF0F5;
+
+      }
+        h1 {
+          color: #88B04B;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-weight: 900;
+          font-size: 150px;
+          margin-bottom: 10px;
+        }
+        p {
+          color: #404F5E;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-size:45px;
+          margin: 0;
+        }
+        a{
+          font-size:45px;
+        }
+      i {
+        color: #9ABC66;
+        font-size: 150px;
+        line-height: 250px;
+        margin-left:-15px;
+      }
+      .card {
+        background: white;
+        padding: 200px;
+        padding-bottom: 300px;
+        border-radius: 4px;
+        box-shadow: 0 2px 3px #C8D0D8;
+        display: inline-block;
+        margin: 0 auto;
+        }
+      .primary {
+        background-color: gold;
+        height: 40px;
+        border: thin;
+        font-family: sans-serif;
+        font-weight: 10px;
+
+      }
+      .btn{
+        font-family: 'Inter',sans-serif;
+        letter-spacing: 0;
+        font-weight: 500;
+        padding:200px;
+        padding: 0.438rem 1rem;
+      }
+      .btn-warning {
+        color: #212529;
+        padding-right:100px;
+        padding-left:100px;
+        padding-top:30px;
+        padding-bottom:30px;
+        background-color: #ffc107;
+        border-color: #ffc107;
+      }
+      .setup{
+        border-radius:300px;
+        height:300px; width:300px;
+        background: #F8FAF5;
+        margin:0 auto;
+      }
+      img{
+        height:250px;
+        width:250px;
+      }
+    }
+    @media (min-width:200px) and (max-width:450px){
+      body {
+        text-align: center;
+        padding: 40px 0;
+        background: #EBF0F5;
+
+      }
+        h1 {
+          color: #88B04B;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-weight: 900;
+          font-size: 150px;
+          margin-bottom: 10px;
+        }
+        p {
+          color: #404F5E;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-size:45px;
+          margin: 0;
+        }
+        a{
+          font-size:45px;
+        }
+      i {
+        color: #9ABC66;
+        font-size: 150px;
+        line-height: 250px;
+        margin-left:-15px;
+      }
+      .card {
+        background: white;
+        padding: 200px;
+        padding-bottom: 300px;
+        border-radius: 4px;
+        box-shadow: 0 2px 3px #C8D0D8;
+        display: inline-block;
+        margin: 0 auto;
+        }
+      .primary {
+        background-color: gold;
+        height: 40px;
+        border: thin;
+        font-family: sans-serif;
+        font-weight: 10px;
+      
+      }
+      .btn{
+        font-family: 'Inter',sans-serif;
+        letter-spacing: 0;
+        font-weight: 500;
+        padding:200px;
+        padding: 0.438rem 1rem;
+      }
+      .btn-warning {
+        color: #212529;
+        padding-right:100px;
+        padding-left:100px;
+        padding-top:30px;
+        padding-bottom:30px;
+        background-color: #ffc107;
+        border-color: #ffc107;
+      }
+      .setup{
+        border-radius:300px;
+        height:300px; width:300px;
+        background: #F8FAF5;
+        margin:0 auto;
+      }
+      img{
+        height:250px;
+        width:250px;
+      }
+    }
+    </style>
+    <body>
+      <div class=""><br><br><br><br>
+      <img src="{{url_for('static',filename='pay/check.png')}}">
+        <h1>Success</h1>
+        <p>We received your purchase request;<br/> we'll be in touch shortly!</p>
+          <br>
+        <center><a class="btn btn-warning" href="/home">Home</a> </center>
+      </div>
+    </body>
+</html>

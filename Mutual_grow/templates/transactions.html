@@ -1,0 +1,78 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+
+<style>
+	.mksuccess{
+	color:green;
+	}
+	.mkdanger{
+	color:red;
+	}
+	.mkwarning{
+	color:yellow;
+	}
+</style>
+
+<br><br><br><br>
+
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+			<div class="min-height-200px">
+				<div class="page-header">
+					<div class="row">
+						<div class="col-md-6 col-sm-12">
+							<div class="title">
+								<h4>Transactions</h4>
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+				<!-- Simple Datatable start -->
+				<div class="card-box mb-30">
+
+					<div class="pb-20">
+						<table class="data-table table stripe hover nowrap">
+							<thead>
+								<tr>
+									<th class="table-plus datatable-nosort">Transactions</th>
+									<th class="table-plus">Trans_Date</th>
+									<th>Amount</th>
+								</tr>
+							</thead>
+							<tbody>
+							{% for data in data %}
+								<tr>
+									<td class="table-plus">{{data.transaction}}</td>
+									<td>{{data.date}}</td>
+									{% if data.type == 'rs' %}
+										{% if data.category == 'success' %}
+										<td class="mksuccess"><strong>+{{data.amount}}Rs</strong> </td>
+										{% elif data.category == 'danger' %}
+										<td class="mkdanger"><strong>-{{data.amount}}Rs</strong></td>
+										{% else %}
+										<td class="mkwarning"><strong>{{data.amount}}Rs</strong></td>
+										{% endif %}
+									{% else %}
+										{% if data.category == 'success' %}
+										<td class="mksuccess"><strong>+{{data.amount}}MG</strong> </td>
+										{% elif data.category == 'danger' %}
+										<td class="mkdanger"><strong>-{{data.amount}}MG</strong></td>
+										{% else %}
+										<td class="mkwarning"><strong>{{data.amount}}MG</strong></td>
+										{% endif %}
+									{% endif %}
+								</tr>
+							{% endfor %}
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+		</div>
+	</div>
+ {% endblock %}

@@ -1,0 +1,24 @@
+
+{
+  "params":
+
+  {
+    "local_server":"True",
+    "local_uri":"mysql+pymysql://root:@localhost/eshopper",
+    "prod_uri":"mysql+pymysql://root:@localhost/eshopper",
+    "fb_url":"https://facebook.com/rionalphonso",
+    "tw_url":"https://twitter.com/rionalphonso",
+    "gh_url": "https://github.com/rionalphonso",
+    "gmail-user":"rionalphonso24@gmail.com",
+    "gmail-password":"tpiskesdipiwenei",
+    "MAIL_USERNAME" : ["rmutualgrow@gmail.com", "noreply.rmutualgrow@gmail.com"],
+    "MAIL_PASSWORD" : ["uijitjnkmtaxkszp", "yepirarvbejkbcvi"],
+    "MAIL_SERVER":"smtp.gmail.com",
+    "MAIL_PORT":"587",
+    "MAIL_USE_SSL":"True",
+    "MAIL_USE_TLS": "True",
+    "upload_location": ".\\Mutual_grow\\static\\img",
+    "cmd_activate": "#root_activate",
+    "cmd_deactivate": "#root_deactivate"
+  }
+}

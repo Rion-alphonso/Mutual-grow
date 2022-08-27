@@ -1,0 +1,88 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+	
+
+
+	<div class="container">
+
+		<div class="pd-ltr-80">
+
+			<br><br><br><br>
+			<div class="card-box pd-20 height-100-p mb-40">
+					<div class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <center><div class="alert alert-{{ category }}">
+                 <center> {{ message }}</center>
+                </div></center>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{url_for('static',filename='img/back_exchange.jpg')}}" width="250", height="210"  alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Exchange <div class="weight-600 font-30 text-blue">MG Coins </div>
+						</h4>
+						<h5>MG Coins : {{mg.mg_coins}}</h5>
+						{% if refer >0 %}
+						<h7>You need to refer {{refer}} more people</h7>
+						{% else %}
+						<h7>You can Exchange</h7>
+						{% endif %}
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+				
+					<form method="post" enctype="multipart/form-data">
+
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">MG coins</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="coins" id ="coins" placeholder="Enter the coins"  type="text" required onkeyup="add_number()">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="example-datetime-local-input" class="col-sm-12 col-md-2 col-form-label">Amount</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="amount" id="amount" placeholder="0 " type="text" disabled="true">
+							</div>
+						</div>
+						
+						 <center><button type="submit" class="btn btn-warning">Exchange</button></center>
+				    </form>
+
+                 	</div>
+					</div>
+			
+				
+				
+				
+				<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	<script>
+    function add_number() {
+      var coins = parseFloat(document.getElementById("coins").value);
+      if (isNaN(coins)) coins = 0;
+      
+      var result = coins / 2;
+      document.getElementById("amount").value = result;
+    }
+  </script>
+ {% endblock %}

@@ -1,0 +1,134 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+	
+<style>
+
+.errorMessage {
+background-color: white;
+width: 143px;
+padding-left: 10px;
+padding-right: 10px;
+padding-top: 5px;
+padding-bottom: 5px;
+margin-left: 107px;
+visibility: hidden;
+border-radius: 10px;
+position: relative;
+float: left;
+}
+.errorMessage.top-arrow:after {
+content: " ";
+position: absolute;
+right: 90px;
+top: -15px;
+border-top: none;
+border-right: 10px solid transparent;
+border-left: 10px solid transparent;
+border-bottom: 15px solid white;
+}
+.intra {
+color: black;
+hover:none;
+text-decoration: none; /* no underline */
+}
+</style>
+<script type="text/javascript">
+         function OpenNewWindow(MyPath)
+         {
+            window.open(MyPath,"","toolbar=no,status=no,menubar=no,location=center,scrollbars=no,resizable=no,height=500,width=657");
+         }
+      </script>
+
+<script type="text/javascript">
+    document.getElementById("txt2").style.display = "none";
+</script>
+
+	<div class="container">
+		<div class="pd-ltr-30">
+			<br><br><br><br>
+			<div class="card-box pd-20 height-100-p mb-40">
+				<div class="row align-items-center">
+
+					<div class="col-md-10">
+                        <div class="weight-600 font-30 text-blue">Payment </div>
+						<h4 class="font-20 weight-500 mb-14 text-capitalize">
+
+
+						</h4>
+						
+						
+					</div>
+				</div>
+			</div>
+
+            <div class="pd-ltr-20 xs-pd-20-10">
+			<div class="min-height-500px">
+				<div class="page-header">
+					<div class="row">
+						<div class="col-md-12 col-sm-12"><br>
+							 <i class="icon-copy fa fa-info-circle" aria-hidden="true"></i> <a class="intra" href="/demo" target="_blank"><span class="font-20 weight-500 mb-14 "> Instructions</span></a><br><br>
+							<h4>Hi {{username}},</h4> <h4>Payment of ₹{{amount}} has been initiated.</h4>
+							<p style="font-size:15px;">Click Proceed to complete the payment. <a href="/demo"> Click here</a> for demo instructions.</p>
+
+
+                            <br>
+
+                            <div align="center">
+                            <form name="windowEvent">
+                                <input type="text" id="txt2" hidden name="txtpath" value={{link1}}/>
+                                <button type="button" class="btn btn-primary btn-lg" name="btnOpenPopup" onClick="OpenNewWindow(txtpath.value)">Proceed</button>
+                            </form>
+
+						</div>
+                            <br><br>
+
+						</div>
+						<div class="col-md-6 col-sm-12 text-right">
+
+						</div>
+					</div>
+				</div>
+				<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					<div class="clearfix">
+						<div align="center">
+							<h4 class="text-blue h4">Payment Completed?</h4>
+							<p class="mb-30">Enter the information below</p>
+						</div>
+
+					</div>
+					<form name = "simpleForm" method="post" onsubmit = "return validateForm()">
+						{{ form.hidden_tag() }}
+						<div class="form-group row">
+							{{ form.order_id.label(class="col-sm-12 col-md-2 col-form-label") }}
+
+							<div class="col-sm-12 col-md-10">
+								{% if form.order_id.errors %}
+                        		{{ form.order_id(class="form-control is-invalid") }}
+								<div class="invalid-feedback">
+								{% for error in form.order_id.errors %}
+									<span>{{ error }}</span>
+								{% endfor %}
+                        		</div>
+								{% else %}
+                        		{{ form.order_id(placeholder="Example:202546252145854526",class="form-control") }}
+                    			{% endif %}
+							</div>
+						</div>
+                        <center>{{ form.submit(class="btn btn-warning") }}</center>
+					</form>
+					<div class="collapse collapse-box" id="basic-form1" >
+						<div class="code-box">
+							<div class="clearfix">
+								<a href="javascript:;" class="btn btn-primary btn-sm code-copy pull-left"  data-clipboard-target="#copy-pre"><i class="fa fa-clipboard"></i> Copy Code</a>
+								<a href="#basic-form1" class="btn btn-primary btn-sm pull-right" rel="content-y"  data-toggle="collapse" role="button"><i class="fa fa-eye-slash"></i> Hide Code</a>
+							</div>
+							<pre><code class="xml copy-pre" id="copy-pre">
+<form>
+
+
+			
+		</div>
+	</div>
+
+ {% endblock %}

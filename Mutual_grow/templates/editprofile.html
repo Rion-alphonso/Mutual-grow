@@ -1,0 +1,152 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+	
+
+
+	<div class="container">
+			<div class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <center><div class="alert alert-{{ category }}">
+                 <center> {{ message }}</center>
+                </div></center>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+		<div class="pd-ltr-80">
+			<br><br><br><br>
+			<div class="card-box pd-20 height-100-p mb-40">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='profile/profile/profileimg.jpg')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Editing <div class="weight-600 font-30 text-blue">Profile </div>
+						</h4>
+						
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					{{ form.hidden_tag() }}
+					<form method="post" enctype="multipart/form-data">
+
+
+						<div class="form-group row">
+							{{ form.firstname.label(class="col-sm-12 col-md-2 col-form-label") }}
+
+							<div class="col-sm-12 col-md-10">
+								<!--<input class="form-control" name="firstname" placeholder="Enter your FirstName" value="{{user_data.firstname}}" type="text" required>-->
+								{% if form.firstname.errors %}
+                        			{{ form.firstname(value="{{user_data.firstname}}",placeholder="firstname",class="form-control is-invalid") }}
+                        			<div class="invalid-feedback">
+                            			{% for error in form.firstname.errors %}
+                                			<span>{{ error }}</span>
+                            			{% endfor %}
+                        			</div>
+                    			{% else %}
+									{{ form.firstname(placeholder="Firstname",class="form-control") }}
+
+                    			{% endif %}
+							</div>
+						</div>
+						<div class="form-group row">
+							{{ form.lastname.label(class="col-sm-12 col-md-2 col-form-label") }}
+							<div class="col-sm-12 col-md-10">
+								{% if form.lastname.errors %}
+								{{ form.lastname(placeholder="Lastname",class="form-control is-invalid") }}
+								<div class="invalid-feedback">
+									{% for error in form.lastname.errors %}
+										<span>{{ error }}</span>
+									{% endfor %}
+								</div>
+								{% else %}
+									{{ form.lastname(value="{{user_data.lastname}}",placeholder="Lastname",class="form-control") }}
+								{% endif %}
+
+							</div>
+						</div>
+						<div class="form-group row">
+							{{ form.username.label(class="col-sm-12 col-md-2 col-form-label") }}
+							<div class="col-sm-12 col-md-10">
+								{% if form.username.errors %}
+								{{ form.username(placeholder="Username",class="form-control is-invalid") }}
+								<div class="invalid-feedback">
+									{% for error in form.username.errors %}
+										<span>{{ error }}</span>
+									{% endfor %}
+								</div>
+								{% else %}
+									{{ form.username(value="{{user_data.username}}",placeholder="Username",class="form-control") }}
+								{% endif %}
+							</div>
+						</div>
+						<div class="form-group row">
+							{{ form.phonenumber.label(class="col-sm-12 col-md-2 col-form-label") }}
+							<div class="col-sm-12 col-md-10">
+
+								{% if form.phonenumber.errors %}
+								{{ form.phonenumber(class="form-control is-invalid") }}
+								<div class="invalid-feedback">
+									{% for error in form.phonenumber.errors %}
+										<span>{{ error }}</span>
+									{% endfor %}
+								</div>
+								{% else %}
+									{{ form.phonenumber(value="{{user_data.phone}}",placeholder="Enter your Phone number",class="form-control") }}
+								{% endif %}
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Birthday </label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="dob" value="{{user_data.dob}}" placeholder="Enter Your Birthday" type="text" required>
+							</div>
+						</div>
+						
+						
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">City</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="city" value="{{user_data.city}}" placeholder="Enter Your city name" type="text" required>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Country</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="Country" value="{{user_data.country}}" placeholder="Enter your Country name" type="text" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Profile Image</label>
+							<div class="col-sm-12 col-md-10">
+								<input type="file" name="file1" value="{{user_data.image_file}}" accept="image/x-png,image/gif,image/jpeg" />
+							</div>
+						</div>
+						 <center><button type="submit" class="btn btn-warning">Save changes </button></center>
+				    </form>
+
+                 	</div>
+					</div>
+			
+				
+				
+				
+				<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	
+ {% endblock %}

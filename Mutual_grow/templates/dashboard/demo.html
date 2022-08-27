@@ -1,0 +1,45 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+
+	
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+			<br><br><br><br>
+			<div class="min-height-200px">
+
+				<div align="center">
+				<div class="title">
+					<h4>Paytm users</h4>
+				</div>
+				 <br><br>
+					<strong>Step 1: Enter your registered Paytm mobile number, And click proceed<br><br></strong>
+			<img src="{{url_for('static',filename='demo/1.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+					<strong>Step 2 : Enter the Otp which will be send to your mobile</strong>
+				<br><br>
+				<img src="{{url_for('static',filename='demo/2.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+
+					<strong>Step 3 : Select your Payment method.<br><br></strong>
+			<img src="{{url_for('static',filename='demo/3.jpg')}}" alt="image 1" width="400" height="400"><br><br><br>
+			<div class="title">
+				<h4>Non Paytm users</h4>
+			</div><br><br>
+					<strong>Step 1 : Enter you mobile number (It can be any unregistered Paytm number)<br><br></strong>
+			<img src="{{url_for('static',filename='demo/1.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+					<strong>Step 2 : Enter the Otp which will be send to your mobile</strong>
+			<br><br>
+					<img src="{{url_for('static',filename='demo/2.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+					<strong>Step 3 : Select UPI option.</strong><br><br>
+			<img src="{{url_for('static',filename='demo/5.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+			<strong>Step 4 : Select pay using a UPI App.</strong><br><br>
+			<img src="{{url_for('static',filename='demo/6.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+			<strong>Step 5 : Select Your UPI app.</strong><br><br>
+			<img src="{{url_for('static',filename='demo/7.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+			<strong>Step 6 : You can also pay by using you upi id </strong>.<br><br>
+			<img src="{{url_for('static',filename='demo/8.jpg')}}" alt="image 1" width="400" height="400"><br><br>
+
+			</div>
+		</div>
+	</div>
+	 {% endblock %}

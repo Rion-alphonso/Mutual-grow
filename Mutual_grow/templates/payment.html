@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!-- Basic Page Info -->
+	<meta charset="utf-8">
+	<title>{{title}}</title>
+
+	<!-- Site favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="{{url_for('static',filename='dashboard/vendors/images/apple-touch-icon.png')}}">
+	<link rel="icon" type="image/png" sizes="32x32" href="{{url_for('static',filename='dashboard/vendors/images/favicon-32x32.png')}}">
+	<link rel="icon" type="image/png" sizes="16x16" href="{{url_for('static',filename='dashboard/vendors/images/favicon-16x16.png')}}">
+
+	<!-- Mobile Specific Metas -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<!-- CSS -->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/vendors/styles/core.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/vendors/styles/icon-font.min.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='dashboard/vendors/styles/style.css')}}">
+
+	<!--Import Google Icon Font-->
+
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/preloader.css')}}">
+
+    <link rel="stylesheet" href="{{url_for('static',filename='assets/css/style.css')}}">
+    <!-- Favicon -->
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M11CMZ12Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-M11CMZ12Q');
+    </script>
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-119386393-1');
+	</script>
+</head>
+<body>
+
+
+
+	
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+			<br><br><br><br>
+			<div class="min-height-200px">
+				<div class="page-header">
+					<div class="row">
+						<div class="col-md-12 col-sm-12">
+							<div class="title">
+								<h4>Payment</h4>
+								{% if active_plan %}
+								<h4 align="">Active plan : {{active_plan}}</h4>
+								{% else %}
+								<h4 align="">Active plan : None</h4>
+								{% endif %}
+							</div>
+
+						</div>
+						
+					</div>
+				</div>
+				<div class="pd-20 bg-white border-radius-4 box-shadow mb-30">
+
+
+					<div class="row">
+						{% if active_plan != "beginner"%}
+						<div class="col-md-4 mb-30">
+							<div class="card-box pricing-card mt-30 mb-30">
+								<div class="pricing-icon">
+									<img src="{{url_for('static',filename='dashboard/vendors/images/icon-Cash.png')}}" alt="">
+								</div>
+								<div class="price-title">
+									Beginner
+								</div>
+								<div class="pricing-price">
+									<sup><i class="icon-copy fa fa-inr" aria-hidden="true"></i></sup>10
+								</div>
+								<div class="text">
+									<ul type="circle">
+										<li><b>Enjoy <i class="icon-copy fa fa-inr" aria-hidden="true"></i> 5 </b></li>
+										<li><b>Per referrals</b></li>
+									</ul>
+
+								</div>
+								<div class="cta">
+									<center>
+										<a name="beginner" href="/payments/beginner" class="btn btn-primary btn-rounded btn-lg"> Order Now</a></center>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+						{% if active_plan != "enhanced"%}
+						<div class="col-md-4 mb-30">
+							<div class="card-box pricing-card mt-30 mb-30">
+								<div class="pricing-icon">
+									<img src="{{url_for('static',filename='dashboard/vendors/images/icon-debit.png')}}" alt="">
+								</div>
+								<div class="price-title">
+									Enhanced
+								</div>
+								<div class="pricing-price">
+									<sup><i class="icon-copy fa fa-inr" aria-hidden="true"></i></sup>30
+								</div>
+								<div class="text">
+									<ul type="circle">
+										<li><b>Enjoy <i class="icon-copy fa fa-inr" aria-hidden="true"></i> 15 </b></li>
+										<li><b>Per referrals</b></li>
+									</ul>
+								</div>
+								<div class="cta">
+									<center>
+										<a name="expert" href="/payments/enhanced" class="btn btn-primary btn-rounded btn-lg" >Order Now</a></center>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+						{% if active_plan != "ultimate"%}
+						<div class="col-md-4 mb-30">
+							<div class="card-box pricing-card mt-30 mb-30">
+								<div class="pricing-icon">
+									<img src="{{url_for('static',filename='dashboard/vendors/images/icon-online-wallet.png')}}" alt="">
+								</div>
+								<div class="price-title">
+									Ultimate
+								</div>
+								<div class="pricing-price">
+									<sup><i class="icon-copy fa fa-inr" aria-hidden="true"></i></sup>100
+								</div>
+								<div class="text">
+									<ul type="circle">
+										<li><b>Enjoy <i class="icon-copy fa fa-inr" aria-hidden="true"></i> 50 </b></li>
+										<li><b>Per referrals</b></li>
+									</ul>
+								</div>
+								<div class="cta">
+									<center>
+										<a href="/payments/ultimate" name="expericence" class="btn btn-primary btn-rounded btn-lg"> Order Now</a></center>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+					</div>
+
+					<div class="row">
+						{% if active_plan != "expert" %}
+						<div class="col-md-4 mb-30">
+							<div class="card-box pricing-card mt-30 mb-30">
+								<div class="pricing-icon">
+									<img src="https://img.icons8.com/external-smashingstocks-outline-color-smashing-stocks/66/000000/external-bitcoin-finance-smashingstocks-outline-color-smashing-stocks-3.png" alt="">
+								</div>
+								<div class="price-title">
+									Expert
+								</div>
+								<div class="pricing-price">
+									<sup><i class="icon-copy fa fa-inr" aria-hidden="true"></i></sup>250
+								</div>
+								<div class="text">
+									<ul type="circle">
+										<li><b>Enjoy <i class="icon-copy fa fa-inr" aria-hidden="true"></i> 125 </b></li>
+										<li><b>Per referrals</b></li>
+									</ul>
+								</div>
+								<div class="cta">
+									<center>
+										<a name="beginner" href="/payments/expert" class="btn btn-primary btn-rounded btn-lg"> Order Now</a></center>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+						{% if active_plan != "experienced" %}
+						<div class="col-md-4 mb-30">
+							<div class="card-box pricing-card mt-30 mb-30">
+								<div class="pricing-icon">
+									<img src="https://img.icons8.com/nolan/64/coin-wallet.png" alt="">
+								</div>
+								<div class="price-title">
+									Experienced
+								</div>
+								<div class="pricing-price">
+									<sup><i class="icon-copy fa fa-inr" aria-hidden="true"></i></sup>500
+								</div>
+								<div class="text">
+									<ul type="circle">
+										<li><b>Enjoy <i class="icon-copy fa fa-inr" aria-hidden="true"></i> 250 </b></li>
+										<li><b>Per referrals</b></li>
+									</ul>
+								</div>
+								<div class="cta">
+									<center>
+										<a name="expert" href="/payments/expericenced" class="btn btn-primary btn-rounded btn-lg" >Order Now</a></center>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+						{% if active_plan != "professional" %}
+						<div class="col-md-4 mb-30">
+							<div class="card-box pricing-card mt-30 mb-30">
+								<div class="pricing-icon">
+									<img src="https://img.icons8.com/external-mixed-line-solid-yogi-aprelliyanto/64/000000/external-bank-accounting-mixed-line-solid-yogi-aprelliyanto.png" alt="">
+								</div>
+								<div class="price-title">
+									Professional
+								</div>
+								<div class="pricing-price">
+									<sup><i class="icon-copy fa fa-inr" aria-hidden="true"></i></sup>1000
+								</div>
+								<div class="text">
+									<ul type="circle">
+										<li><b>Enjoy <i class="icon-copy fa fa-inr" aria-hidden="true"></i> 500 </b></li>
+										<li><b>Per referrals</b></li>
+									</ul>
+								</div>
+								<div class="cta">
+									<center>
+										<a href="/payments/professional" name="expericence" class="btn btn-primary btn-rounded btn-lg"> Order Now</a></center>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+				</div>
+			</div>
+			</div>
+		</div>
+	</div>
+	 <script src="{{url_for('static',filename='dashboard/vendors/scripts/core.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/script.min.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/process.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/layout-settings.js')}}"></script>
+	<script src="{{url_for('static',filename='dashboard/src/plugins/apexcharts/apexcharts.min.js')}}"></script>
+
+
+	<script src="{{url_for('static',filename='dashboard/vendors/scripts/dashboard.js')}}"></script>
+
+<script src="{{url_for('static',filename='assets/js/profile.js')}}"></script>
+
+</body>
+</html>

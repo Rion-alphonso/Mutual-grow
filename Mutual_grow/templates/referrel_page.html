@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>{{title}}</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--===============================================================================================-->
+	<link rel="icon" type="image/png" href="{{url_for('static',filename='referrel/images/icons/favicon.ico')}}"/>
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/vendor/bootstrap/css/bootstrap.min.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/fonts/font-awesome-4.7.0/css/font-awesome.min.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/fonts/iconic/css/material-design-iconic-font.min.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/vendor/animate/animate.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/vendor/css-hamburgers/hamburgers.min.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/vendor/animsition/css/animsition.min.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/vendor/select2/select2.min.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/vendor/daterangepicker/daterangepicker.css')}}">
+<!--===============================================================================================-->
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/css/util.css')}}">
+	<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='referrel/css/main.css')}}">
+<!--===============================================================================================-->
+</head>
+<body>
+
+	<div class="limiter">
+
+		<div class="container-login100" style="background-image: url('{{url_for('static',filename='login/images/bg-01.jpg')}}');">
+		<div class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <center><div class="alert alert-{{ category }}">
+                 <center> {{ message }}</center>
+                </div></center>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+			<div class="wrap-login100">
+
+				<form class="login100-form validate-form" method="post">
+
+
+					<span class="login100-form-title p-b-34 p-t-27">
+						Friend invited?
+					</span>
+
+					<div class="wrap-input100 validate-input" data-validate = "Enter Referrel code ">
+						<input class="input100" type="text" name="referrelcode" placeholder="Referrel Code">
+						<span class="focus-input100" data-placeholder="&#xf207;"></span>
+					</div>
+
+
+
+					<div class="container-login100-form-btn">
+						<button class="login100-form-btn">
+							Continue
+						</button>
+					</div>
+					<div class="text-center p-t-30">
+						<a class="txt1" href="{{skip}}">
+							Skip
+						</a><br>
+
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+
+	<div id="dropDownSelect1"></div>
+
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/vendor/jquery/jquery-3.2.1.min.js')}}"></script>
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/vendor/animsition/js/animsition.min.js')}}"></script>
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/vendor/bootstrap/js/popper.js')}}"></script>
+	<script src="{{url_for('static',filename='referrel/vendor/bootstrap/js/bootstrap.min.js')}}"></script>
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/vendor/select2/select2.min.js')}}"></script>
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/vendor/daterangepicker/moment.min.js')}}"></script>
+	<script src="{{url_for('static',filename='referrel/vendor/daterangepicker/daterangepicker.js')}}"></script>
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/vendor/countdowntime/countdowntime.js')}}"></script>
+<!--===============================================================================================-->
+	<script src="{{url_for('static',filename='referrel/js/main.js')}}"></script>
+
+</body>
+</html>

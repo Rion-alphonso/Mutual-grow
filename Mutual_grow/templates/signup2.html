@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Created By CodingLab - www.codinglabweb.com -->
+<html lang="en" dir="ltr">
+  <head>
+      <title>Registration</title>
+    <meta charset="UTF-8">
+    <!---<title> Responsive Registration Form | CodingLab </title>--->
+       <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/register1.css')}}">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+<body>
+  <div class="container">
+    <div class="title">Registration</div>
+    <div class="content">
+
+      <form method="POST" enctype="multipart/form-data">
+
+          {{ form.hidden_tag() }}
+        <div class="user-details">
+          <div class="input-box">
+             {{ form.firstname.label(class="form-control-label") }}
+
+                    {% if form.firstname.errors %}
+                        {{ form.firstname(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.firstname.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.firstname(placeholder="Enter your Firstname",class="form-control form-control-lg") }}
+                    {% endif %}
+          </div>
+          <div class="input-box">
+            {{ form.lastname.label(class="form-control-label") }}
+
+                    {% if form.lastname.errors %}
+                        {{ form.lastname(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.lastname.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.lastname(placeholder="Enter your Lastname",class="form-control form-control-lg") }}
+                    {% endif %}
+          </div>
+          <div class="input-box">
+             {{ form.email.label(class="form-control-label") }}
+                    {% if form.email.errors %}
+                        {{ form.email(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.email.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.email(placeholder="Enter your Email id",class="form-control form-control-lg") }}
+                    {% endif %}
+          </div>
+          <div class="input-box">
+             {{ form.phonenumber.label(class="form-control-label") }}
+
+                    {% if form.phonenumber.errors %}
+                        {{ form.phonenumber(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.phonenumber.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.phonenumber(placeholder="Enter your Phone number",class="form-control form-control-lg") }}
+                    {% endif %}
+          </div>
+      <div class="input-box">
+            {{ form.username.label(class="form-control-label") }}
+
+                    {% if form.username.errors %}
+                        {{ form.username(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.username.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.username(placeholder="Enter a Username",class="form-control form-control-lg") }}
+                    {% endif %}
+          </div>
+
+
+          <div class="input-box">
+           {{ form.password.label(class="form-control-label") }}
+                    {% if form.password.errors %}
+                        {{ form.password(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.password.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.password(placeholder="Enter a Password",class="form-control form-control-lg") }}
+                    {% endif %}
+          </div>
+
+        </div>
+
+        <div class="button">
+          {{ form.submit(class="btn btn-outline-info") }}
+        </div>
+          <div class="text"><center>By clicking signup you also agree our <a target="_blank" href="/terms_and_conditions">Terms</a> and <a target="_blank" href="/disclaimer">Conditions</a> </center></div>
+          <div class="signup-link"><center>Already Registred? &nbsp;&nbsp;<a href="/login">login now</a></center></div>
+
+      </form>
+        <script>
+ let Fecha_end_input = document.getElementById("#Fecha_end")
+
+let n =  new Date();
+let y = n.getFullYear();
+let m = n.getMonth() + 1;
+let d = n.getDate();
+if(m < 10)
+   m = '0' + m.toString();
+else if(d < 10)
+   d = '0' + d.toString();
+
+let minDate = y + '-' + m + '-' + d
+let maxDate = y + '-' + "0"+(parseFloat(0+m) + 1) + '-' + d
+
+Fecha_end_input.setAttribute("min",minDate)
+Fecha_end_input.setAttribute("max",maxDate)
+        </script>
+    </div>
+  </div>
+
+</body>
+</html>

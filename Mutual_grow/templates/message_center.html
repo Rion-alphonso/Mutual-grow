@@ -1,0 +1,62 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+
+<style>
+    .card-box-success {
+    background-color: #90EE90;
+    border-radius: 10px;
+    -webkit-box-shadow: 0 0 28px rgb(0 0 0 / 8%);
+    box-shadow: 0 0 28pxrgba(0,0,0,.08);
+}
+	.card-box-danger {
+    background-color: #FC5E5E;
+    border-radius: 10px;
+    -webkit-box-shadow: 0 0 28px rgb(0 0 0 / 8%);
+    box-shadow: 0 0 28pxrgba(0,0,0,.08);
+}
+.card-box-warning{
+    background-color: #FFFB75;
+    border-radius: 10px;
+    -webkit-box-shadow: 0 0 28px rgb(0 0 0 / 8%);
+    box-shadow: 0 0 28pxrgba(0,0,0,.08);
+}
+</style>
+<br><br><br>
+
+	<div class="mobile-menu-overlay"></div>
+
+     <div class="container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+			<div class="min-height-200px">
+				<div class="page-header">
+					<div class="row">
+						<div class="col-md-6 col-sm-12">
+							<div class="title">
+								<h4>Message Center</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+			{% for data in data %}
+				<div class="">
+					<center class=""> {{data.date}} {{data.time}} &nbsp;</center>
+				</div>
+			{% if data.category == 'success' %}
+				<div class="footer-wrap pd-20 mb-20 card-box-success">
+					<p><strong>{{data.entry}}</strong></p>
+				</div>
+			{% elif data.category =='danger' %}
+				<div class="footer-wrap pd-20 mb-20 card-box-danger">
+					<p><strong>{{data.entry}}</strong></p>
+				</div>
+			{% else %}
+				<div class="footer-wrap pd-20 mb-20 card-box-warning">
+					<p><strong>{{data.entry}}</strong></p>
+				</div>
+			{% endif %}
+            {% endfor %}
+            <br>
+
+
+
+ {% endblock %}

@@ -1,0 +1,58 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+<div class="mobile-menu-overlay"></div>
+
+
+<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Mail <div class="weight-600 font-30 text-blue">Reply Users </div>
+						</h4>
+
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+				<!-- Default Basic Forms Start -->
+				
+					<form method="post">
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">UserName</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="name" type="text" value="{{data.username}}" placeholder="Username"readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Email</label>
+							<div class="col-sm-12 col-md-10">	
+								<input class="form-control" name="email" value="{{data.email}}" placeholder="User Email" type="email" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Subject</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="sub" value="" placeholder="Enter Subject line" type="text">
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Message</label>
+							<div class="col-sm-12 col-md-10">
+							<textarea name="msg" class="form-control" placeholder="Enter your Message"></textarea>
+							</div>
+						</div>
+						<center><button type="submit" class="btn btn-success">SEND MAIL</button></center>
+						<br>
+					</form>
+
+			</div>
+			
+		</div>
+	</div>
+	{% endblock %}

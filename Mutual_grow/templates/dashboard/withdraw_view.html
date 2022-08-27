@@ -1,0 +1,126 @@
+
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							View Withdraw  <div class="weight-600 font-30 text-blue">Payment Details </div>
+						</h4>
+						<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a><i class=""></i>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="/adm_withdraw_view/{{ user.id}}"><i class="dw dw-eye"></i> View</a>
+										<a class="dropdown-item" href="/withdraw_approve/{{ user.id}}"><i class="icon-copy dw dw-flag"></i> Approve</a>
+                                        <a class="dropdown-item" href="/withdraw_decline/{{ user.id}}"><i class="icon-copy fi-x"></i> Decline</a>
+                                        <a class="dropdown-item" href="/withdraw_mail/{{ user.id}}"><i class="dw dw-edit"></i> Mail</a>
+										<a class="dropdown-item" href="/withdraw_delete/{{ user.id}}"><i class="dw dw-delete-3"></i> Delete</a>
+
+									</div>
+								</div>
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+
+	   
+		
+				<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post">
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Id</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="id" placeholder="Record id" value="{{user.id}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">User_id</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="userid" placeholder="User id" value="{{user.user_id}}" type="text" readonly>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Username</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="uname" placeholder="Username" value="{{data.username}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Email ID</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="email" placeholder="User Email ID" value="{{data.email}}" type="email" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Amount</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="phone" placeholder="amount" value="{{user.amount}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Tax_Amount</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="phone" placeholder="amount" value="{{user.tax_amount}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">phone</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="phone" placeholder="User phone number" value="{{user.phone}}" type="text" readonly>
+							</div>
+						</div>
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Upi id</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="upi" placeholder="Upi id" value="{{user.upi_id}}" type="text" readonly>
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Status</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="status" placeholder="Status" value="{{user.status}}" type="text" readonly>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Date</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="date" placeholder="Date of Withdraw" value="{{user.date}}" type="text" readonly>
+							</div>
+						</div>
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Time</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="time" placeholder="Time" value="{{user.time}}" type="text" readonly>
+							</div>
+						</div>
+
+
+
+
+
+                        <center><a class="btn btn-warning" href="/adm_withdraw"><--BACK</a></center>
+
+				    </form>
+
+                 	</div>
+				
+		</div>		<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	 {% endblock %}

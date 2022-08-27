@@ -1,0 +1,169 @@
+
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							View   <div class="weight-600 font-30 text-blue">User Details </div>
+						</h4>
+						<a href="/main_refer/{{user.id}}"> <button type="button" class="btn btn-primary">Main Referrals</button></a>&nbsp;
+						<a href="/sub_refer/{{user.id}}"> <button type="button" class="btn btn-warning">Sub Referrals</button></a>
+						<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="/adm_user_view/{{ user.id}}"><i class="dw dw-eye"></i> View</a>
+										<a class="dropdown-item" href="/user_edit/{{ user.id}}"><i class="dw dw-edit2"></i> Edit</a>
+										<a class="dropdown-item" href="/user_mail/{{ user.id}}"><i class="dw dw-edit"></i> Mail</a>
+										<a class="dropdown-item" href="/adm_user_ban/{{ user.id }}"><i class="dw dw-delete-3"></i> Delete</a>
+									</div>
+								</div>
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+
+	   
+		
+				<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post">
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Id</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="id" placeholder="Record id" value="{{user.id}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">firstname</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="fname" placeholder="Firstname" value="{{user.firstname}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">lastname</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="lname" placeholder="Lastname" value="{{user.lastname}}" type="text" readonly>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Username</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="uname" placeholder="Username" value="{{user.username}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Email ID</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="email" placeholder="User Email ID" value="{{user.email}}" type="email" readonly>
+							</div>
+						</div>
+						
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">phone</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="phone" placeholder="User phone number" value="{{user.phone}}" type="text" readonly>
+							</div>
+						</div>
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">DOJ</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="DOJ" placeholder="Date of joining" value="{{user.doj}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">DOB</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="DOJ" placeholder="Date of Birth" value="{{user.dob}}" type="text" readonly>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">City</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="city" placeholder="City" value="{{user.city}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Country</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="country" placeholder="Country" value="{{user.country}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Referral code</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="refer" placeholder="Referral code" value="{{user.referral_code}}" type="text" readonly>
+							</div>
+						</div><div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Balance</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="bal" placeholder="Balance" value="{{user.balance}}" type="text" readonly>
+							</div>
+						</div><div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">No_of_Referrals</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="no_refers" placeholder="Number of referrals" value="{{refer.no_refers}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Success Refers</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="success_refer" placeholder="Successfull Referrals" value="{{refer.success_refer}}" type="text" readonly>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Main_refers</label>
+							<div class="col-sm-12 col-md-10">
+								<select class="form-control" name="top">
+									{% for top in mid %}
+									<option><a href="/adm_user_view/{{top.user_id}}">{{top.username}}</a></option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Sub_refers</label>
+							<div class="col-sm-12 col-md-10">
+								<select class="form-control" name="mid">
+									{% for mid in top %}
+									<option><a href="/adm_user_view/{{mid.user_id}}">{{mid.username}}</a></option>
+									{% endfor %}
+								</select>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Total Earn</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="city" placeholder="Total earnings" value="{{refer.total_earn}}" type="text" readonly>
+							</div>
+						</div>
+
+
+
+
+
+
+                        <center><a class="btn btn-warning" href="/admin_users"><--BACK</a></center>
+
+				    </form>
+
+                 	</div>
+				
+		</div>		<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	 {% endblock %}

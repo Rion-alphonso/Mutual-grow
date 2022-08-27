@@ -1,0 +1,53 @@
+
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Adding <div class="weight-600 font-30 text-blue">New Admin </div>
+						</h4>
+						 <a href="/root"> <button type="button" class="btn btn-primary"><-- BACK</button></a>&nbsp; &nbsp;
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+
+	   
+		
+				<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post">
+
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Username</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="username" placeholder="Enter Username" type="text" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Password</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="password" placeholder="password" type="password" required>
+							</div>
+						</div>
+						<center><input class="btn btn-warning" type="submit" value="Add Admin"></center>
+
+				    </form>
+
+                 	</div>
+				
+		</div>		<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	 {% endblock %}

@@ -1,0 +1,138 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+
+		<div class="pd-ltr-80">
+
+
+			<div class="card-box pd-20 height-100-p mb-40">
+					<div class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <center><div class="alert alert-{{ category }}">
+                 <center> {{ message }}</center>
+                </div></center>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							Payment Links <div class="weight-600 font-30 text-blue">{{category}} </div>
+						</h4>
+                        <a href="/adm_payment_links1"> <button type="button" class="btn btn-info" >10</button></a>&nbsp; &nbsp; &nbsp;
+						 <a href="/adm_payment_links2"> <button type="button" class="btn btn-warning">30</button></a> &nbsp; &nbsp; &nbsp;
+						 <a href="/adm_payment_links3"> <button type="button" class="btn btn-primary">100</button></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<a href="/adm_payment_links4"> <button type="button" class="btn btn-success">250</button></a> &nbsp; &nbsp; &nbsp;
+						 <a href="/adm_payment_links5"> <button type="button" class="btn btn-secondary">500</button></a> &nbsp; &nbsp; &nbsp;
+						<a href="/adm_payment_links6"> <button type="button" class="btn btn-danger">1000</button></a>
+
+
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+
+					<form method="post" enctype="multipart/form-data">
+
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link1</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link1" placeholder="Enter The Link Here!" value="" type="text">
+							</div>
+						</div>
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link2</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link2" placeholder="Enter The Link Here!" value="" type="text">
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link3</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link3" placeholder="Enter The Link Here!" value="" type="text" >
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link4</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link4" placeholder="Enter The Link Here!" value="" type="text" >
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link5</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link5" placeholder="Enter The Link Here!" value="" type="text" >
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link6</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link6" placeholder="Enter The Link Here!" value="" type="text" >
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link7</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link7" placeholder="Enter The Link Here!" value="" type="text" >
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link8</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link8" placeholder="Enter The Link Here!" value="" type="text">
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link9</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link9" placeholder="Enter The Link Here!" value="" type="text">
+							</div>
+						</div>
+
+                        <div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Link10</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="link10" placeholder="Enter The Link Here!" value="" type="text" >
+							</div>
+						</div>
+
+
+						 <center><button type="submit" class="btn btn-warning">Add Links </button></center>
+				    </form>
+
+                 	</div>
+					</div>
+			
+				
+				
+				
+				<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	
+ {% endblock %}

@@ -1,0 +1,103 @@
+{% extends "dashboard/adm_layout.html" %}
+{% block body %}
+
+
+
+	<div class="container">
+		<div class="pd-ltr-100">
+			<br><br><br><br>
+				<div class="col-md-12">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <center><div class="alert alert-{{ category }}">
+                 <center> {{ message }}</center>
+                </div></center>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+        </div>
+			<div class="card-box pd-20 height-100-p mb-20">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='withdraw/withdraw3.jpg')}}" alt="" width="300px;" height="300px">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							 <div class="weight-600 font-30 text-blue">Withdraw Money  </div>
+							Balance: {{data.balance}}
+						</h4>
+						
+						<ul>
+							<li><i class="icon-copy fa fa-info-circle fa-lg" aria-hidden="true"> Information</i></li><br>
+							<li><p><strong>1) Minimum Withdrawal limit is ₹5 </strong> </p></li>
+							<li><p><strong>2) Withdrawal amount will be credited within 24 hour period </strong></p></li>
+						</ul>
+
+
+
+
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+			<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post" enctype="multipart/form-data">
+
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Amount</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="amount" id ="coins" placeholder="Enter the amount"  type="text" required onkeyup="add_number()">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label for="example-datetime-local-input" class="col-sm-12 col-md-2 col-form-label">Final Amount</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="amount" id="amount" placeholder="0 " type="text" disabled="true">
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Phone</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="phone" id ="phone" placeholder="Enter the phone number"  type="number" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Upi id</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="upi" id ="upi" placeholder="Enter the Upi id"  type="text">
+							</div>
+						</div>
+
+						 <center><button type="submit" class="btn btn-warning">Withdraw </button></center>
+				    </form>
+
+                 	</div>
+					</div>
+			<script>
+    function add_number() {
+      var coins = parseFloat(document.getElementById("coins").value);
+      if (isNaN(coins)) coins = 0;
+
+      var result = coins - (coins * 3 /100);
+      document.getElementById("amount").value = result;
+    }
+  </script>
+				
+				
+				
+				<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	
+ {% endblock %}

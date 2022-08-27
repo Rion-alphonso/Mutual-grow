@@ -1,0 +1,92 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="mobile-menu-overlay"></div>
+
+	<div class="main-container">
+		<div class="pd-ltr-20 xs-pd-20-10">
+			<div class="min-height-200px">
+				<div class="page-header">
+					<div class="row">
+						<div class="col-md-12 col-sm-12">
+							<div class="title">
+								<h4>Notification</h4>
+							</div>
+							<nav aria-label="breadcrumb" role="navigation">
+								<ol class="breadcrumb">
+									<li class="breadcrumb-item"><a href="index.html">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">UI Notification</li>
+								</ol>
+							</nav>
+							<div align="right">
+							<a href="/notify_clear"> <button type="button" class="btn btn-danger">Clear All</button></a>
+								</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="row clearfix">
+
+					<!--<div class="col-lg-12 col-md-12 col-sm-12 mb-30">
+						<div class="pd-20 card-box height-100-p">
+							<h4 class="h4">Dismissing</h4>
+							<p class="pb-20">You can see this in action with a live demo:</p>
+							<div class="alert alert-success alert-dismissible fade show" role="alert">
+								<strong>Holy guacamole!</strong> You should check in on some of those fields below.
+								<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div class="alert alert-warning alert-dismissible fade show" role="alert">
+								<strong>Holy guacamole!</strong> You should check in on some of those fields below.
+								<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div class="alert alert-primary alert-dismissible fade show" role="alert">
+								<strong>Holy guacamole!</strong> You should check in on some of those fields below.
+								<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div class="alert alert-secondary alert-dismissible fade show" role="alert">
+								<strong>Holy guacamole!</strong> You should check in on some of those fields below.
+								<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div class="alert alert-info alert-dismissible fade show" role="alert">
+								<strong>Holy guacamole!</strong> You should check in on some of those fields below.
+								<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							<div class="alert alert-dark alert-dismissible fade show" role="alert">
+								<strong>Holy guacamole!</strong> You should check in on some of those fields below.
+								<a type="button" href="/adm_payments" class="close" data-dismiss="alert" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</a>
+							</div>
+						</div>
+					</div>-->
+					<div class="col-lg-12 col-md-12 col-sm-12 mb-30">
+
+						<div class="pd-20 card-box height-100-p">
+							{% for notify in notify %}
+							<div class="alert alert-success" role="alert">
+								<h4 class="alert-heading h4">{{notify.id}}&nbsp;-->&nbsp;{{notify.name}}<br><br>
+									<a href="{{notify.link}}{{notify.record}}"> <button type="button" class="btn btn-primary" >View</button></a>&nbsp; &nbsp; &nbsp;
+									 <a href="/notify_delete/{{notify.id}}"> <button type="button" class="btn btn-danger">Delete</button></a> &nbsp; &nbsp; &nbsp;
+									 </h4>
+
+								<hr>
+								<p class="mb-0"> {{notify.msg}}.</p>
+							</div>
+						{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+	 {% endblock %}

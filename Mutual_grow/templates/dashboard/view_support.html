@@ -1,0 +1,87 @@
+
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							User Queries <div class="weight-600 font-30 text-blue">Admin Support </div>
+						</h4>
+						<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="/adm_support_view/{{user.id}}"><i class="dw dw-eye"></i> View</a>
+										<a class="dropdown-item" href="/support_mail/{{user.id}}"><i class="dw dw-edit"></i> Reply</a>
+										<a class="dropdown-item" href="/support_delete/{{user.id}}"><i class="dw dw-delete-3"></i> Delete</a>
+									</div>
+								</div>
+					</div>
+				</div>
+			</div>
+	   <div class="mobile-menu-overlay"></div>
+
+	   
+		
+				<!-- Default Basic Forms Start -->
+				<div class="pd-20 card-box mb-30">
+					
+					<form method="post">
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">FirstName</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="fname" placeholder="Enter User FirstName" type="text" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">LastName</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="lname" placeholder="Enter User LastName" type="text" required>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Phone Number</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="phone" placeholder="Enter User Phone Number" type="number" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Email ID</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="email" placeholder="Enter User Email ID" type="email" required>
+							</div>
+						</div>
+						
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Username</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="username" placeholder="Enter Username" type="text" required>
+							</div>
+						</div>
+						<div class="form-group row">
+							<label class="col-sm-12 col-md-2 col-form-label">Password</label>
+							<div class="col-sm-12 col-md-10">
+								<input class="form-control" name="password" placeholder="password" type="password" required>
+							</div>
+						</div>
+						<center><input class="btn btn-warning" type="submit" value="Add User"></center>
+
+				    </form>
+
+                 	</div>
+				
+		</div>		<!-- Input Validation End -->
+
+			</div>
+			
+		</div>
+	</div>
+	 {% endblock %}

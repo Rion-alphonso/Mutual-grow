@@ -1,0 +1,75 @@
+{% extends "dashboard/admin/admin_layout.html" %}
+{% block body %}
+	<div class="main-container">
+		<div class="pd-ltr-20">
+			<div class="card-box pd-20 height-100-p mb-30">
+				<div class="row align-items-center">
+					<div class="col-md-4">
+						<img src="{{ url_for('static',filename='dashboard/vendors/images/banner-img.png')}}" alt="">
+					</div>
+					<div class="col-md-8">
+						<h4 class="font-20 weight-500 mb-10 text-capitalize">
+							User <div class="weight-600 font-30 text-blue">Withdrawal Requests </div>
+						</h4>
+						
+						
+					</div>
+				</div>
+			</div>
+	<div class="mobile-menu-overlay"></div>
+
+	
+
+	
+			<div class="card-box mb-30">
+				<h2 class="h4 pd-20">User List</h2>
+				<table class="data-table table nowrap">
+					
+						<tr>
+							<th>id</th>
+							<th>Amount</th>
+							<th>Phone</th>
+							<th>Date</th>
+                            <th>Status</th>
+							<th>Action</th>
+							
+						</tr>
+					
+					<tbody>
+					{% for user in user %}
+					    <tr>
+							<td>{{ user.user_id}}</td>
+							<td>{{ user.amount }}</td>
+							<td>{{ user.phone }}</td>
+							<td>{{ user.date }}</td>
+                            <td>{{ user.status }}</td>
+							<td>
+								<div class="dropdown">
+									<a class="btn btn-link font-24 p-0 line-height-1 no-arrow dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+										<i class="dw dw-more"></i>
+									</a><i class=""></i>
+									<div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+										<a class="dropdown-item" href="/adm_withdraw_view/{{ user.id}}"><i class="dw dw-eye"></i> View</a>
+										<a class="dropdown-item" href="/withdraw_approve/{{ user.id}}"><i class="icon-copy dw dw-flag"></i> Approve</a>
+                                        <a class="dropdown-item" href="/withdraw_decline/{{ user.id}}"><i class="icon-copy fi-x"></i> Decline</a>
+                                        <a class="dropdown-item" href="/withdraw_mail/{{ user.id}}"><i class="dw dw-edit"></i> Mail</a>
+										<a class="dropdown-item" href="/withdraw_delete/{{ user.id}}"><i class="dw dw-delete-3"></i> Delete</a>
+
+									</div>
+								</div>
+							</td>
+						</tr>
+						{% endfor %}
+
+						
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+
+			</div>
+			
+		</div>
+	</div>
+ {% endblock %}
