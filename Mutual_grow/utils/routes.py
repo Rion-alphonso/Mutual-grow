@@ -6,8 +6,7 @@ from flask_mail import Message
 from Mutual_grow.utils.modules import Contact,feedback
 from Mutual_grow.user.modules import user_login,redeemcodes,active_codes
 from Mutual_grow.dashboard.modules import notifications, adm_maintainance
-from Mutual_grow import db, mail,params
-
+from Mutual_grow import db, mail, params, smtp_config, app
 
 utils = Blueprint('utils', __name__)
 
@@ -18,7 +17,7 @@ def contact():
     if data.active == 'true':
         return render_template('maintenance.html', title='Maintainance')
     else:
-        try:
+
             if 'user' in session:
                 if (request.method == 'POST'):
                     name = request.form.get('name')
@@ -38,6 +37,15 @@ def contact():
                     db.session.add(notify1)
                     db.session.commit()
                     flash('Your feedback has been submitted!',"success")
+                    smtp_data = smtp_config(smtp=1)
+                    app.config.update(dict(
+                        MAIL_SERVER=smtp_data[2],
+                        MAIL_PORT=smtp_data[3],
+                        MAIL_USE_TLS=smtp_data[4],
+                        MAIL_USERNAME=smtp_data[0],
+                        MAIL_PASSWORD=smtp_data[1],
+                    ))
+                    mail.init_app(app)
                     mail.send_message('New message from ' + name,
                                       sender=email,
                                       recipients=[params['gmail-user']],
@@ -47,11 +55,7 @@ def contact():
                 return render_template('contact.html')
             else:
                 return redirect('/login')
-        except:
-            if 'user' in session:
-                return redirect('/error')
-            else:
-                return redirect("/login")
+
 
 
 @utils.route("/help", methods=['GET', 'POST'])
