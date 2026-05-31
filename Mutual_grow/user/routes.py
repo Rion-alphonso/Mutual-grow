@@ -146,7 +146,6 @@ def edit_profile():
                         if check_username:
                             if str(check_username.username) != str(session['user']):
                                 flash("Username already exits", "danger")
-                                print("not going")
                                 return redirect('/edit_profile')
                             else:
                                 f = request.files['file1']
@@ -156,6 +155,16 @@ def edit_profile():
                                 user_data.firstname = request.form.get('firstname')
                                 user_data.lastname = request.form.get('lastname')
                                 user_data.username = request.form.get('username')
+                                print(session['user'])
+                                change_refer = referrals.query.filter_by(username=session['user']).first()
+                                change_purchase = user_payments.query.filter_by(username=session['user']).all()
+
+                                change_refer.username = request.form.get('username')
+                                if change_purchase:
+                                    for change_purchase in change_purchase:
+                                        change_purchase.username = request.form.get('username')
+
+                                session['user'] = request.form.get('username')
                                 user_data.phone = request.form.get('phone')
                                 user_data.dob = request.form.get('dob')
                                 user_data.city = request.form.get('city')
@@ -178,6 +187,15 @@ def edit_profile():
                                 user_data.firstname = request.form.get('firstname')
                                 user_data.lastname = request.form.get('lastname')
                                 user_data.username = request.form.get('username')
+                                change_refer = referrals.query.filter_by(username=session['user']).first()
+                                change_purchase = user_payments.query.filter_by(username=session['user']).all()
+
+                                change_refer.username = request.form.get('username')
+                                if change_purchase:
+                                    for change_purchase in change_purchase:
+                                        change_purchase.username = request.form.get('username')
+
+                                session['user'] = request.form.get('username')
                                 user_data.phone = request.form.get('phone')
                                 user_data.dob = request.form.get('dob')
                                 user_data.city = request.form.get('city')
@@ -191,7 +209,7 @@ def edit_profile():
                                                          category='success',time=datetime.datetime.now().strftime("%H:%M:%S"))
                                 db.session.add(message)
                                 db.session.commit()
-                                flash("Changes has been done", "danger")
+                                flash("Changes has been done", "success")
                                 return redirect('/profile')
 
                 return render_template('edit_profile.html', title='Profile | R&R Mutual grow', user_data=user_data
@@ -203,7 +221,6 @@ def edit_profile():
             return redirect('/error')
         else:
             return redirect("/login")
-
 
 
 

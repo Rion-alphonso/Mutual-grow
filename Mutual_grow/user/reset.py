@@ -42,6 +42,7 @@ def send_mail_reset(to,subject,template,**kwargs):
     msg.html = render_template(template, **kwargs)
     mail.send(msg)
 
+
 # password reset page --> option
 @reset.route("/reset_password", methods=['GET', 'POST'])
 def reset_request():
